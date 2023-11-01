@@ -2,7 +2,24 @@
 
 This repository provides a step by step guide for Linux administrators to host ARK: Survival Ascended servers on Linux using a docker image.
 
+## Table of Contents
+
+* [Installation](#installation)
+  * Install Docker & Docker Compose
+  * Start docker daemon
+  * Pull the docker image
+  * Create the Docker Compose config
+  * First server start
+  * Server configuration
+  * Changing the start parameters AND the player limit
+* Port forwarding?
+* Start/Restart/Stop
+* Found an Issue or Bug?
+* Credits
+
 ## Installation
+
+Required Linux experience: Beginner
 
 In theory, you can use these steps on any Linux system where Docker is installed.
 
