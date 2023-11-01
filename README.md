@@ -139,6 +139,36 @@ You could also use the native docker commands, but this time you need to use the
 docker start/restart/stop asa-server
 ```
 
+## Known Issues
+
+### I see the server in the browser, but when I connect it runs in a timeout
+
+This can happen when you have multiple IP addresses on your server and the server is bound to a specific IP address, but the outgoing traffic gets routed through a different network interface (= the outgoing IP is different). This also leads in other games (e.g. CS:GO) to similar issues.
+Don't worry, you can easily fix that.
+
+First of all, you should find out if that is really the issue. Connect to your docker container running `docker exec -ti -u root asa-server bash`. Install `curl` in that contaner:
+
+```
+zypper --no-gpg-checks ref
+zypper in -y curl
+```
+
+There's a website that tells you what IP address you are using at the moment. Call it with `curl`:
+
+```
+curl icanhazip.com
+```
+
+If you have bound the server to a different IP address (other than `0.0.0.0`) in the `docker-compose.yml` file and the IP address you bound is different to what the response from the `curl` command is telling you, then you know that you likely run into this exact issue.
+
+Fixing it requires some tweaks in the IP tables. Exit the container again by running `exit` from within the container. Now run `docker network ls` and find the network definition of your ASA server. For me the network is called `ark-asa-server-deployment_default`.
+Inspect the network by running `docker network inspect $network_name`. It shows you what subnet is attached to your container. In my case the subnet is `172.16.30.0/24`. Now we need to mess around with `iptables`. We want your ASA server to send its outgoing traffic
+through the IP address bound in `docker-compose.yml`. Let's assume you bound IP address `8.8.8.8` in your `docker-compose.yml` file. Run the following command:
+
+```
+
+```
+
 ## Found an Issue or Bug?
 
 Create a ticket on GitHub, I will do my best to fix it. Feel free to open a pull request as well.
